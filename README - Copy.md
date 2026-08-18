@@ -6,35 +6,52 @@ A feature-rich video conferencing application built with Next.js, Stream Video S
 
 ## 📑 Table of Contents
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-  - [Frontend](#frontend)
-  - [Backend & Services](#backend--services)
-  - [Development Tools](#development-tools)
-- [Deployment](#deployment)
-  - [Live Application](#live-application)
-- [Test and Admin Users Credentials](#test-and-admin-users-credentials)
-  - [Regular User Credentials](#regular-user-credentials)
-  - [Admin User Credentials](#admin-user-credentials)
-  - [How to Set Up Admin Users in Clerk](#how-to-set-up-admin-users-in-clerk)
-- [How to Use App for Regular User](#how-to-use-app-for-regular-user)
-  - [Getting Started](#getting-started)
-  - [Joining a Meeting](#joining-a-meeting)
-  - [Managing Your Meetings](#managing-your-meetings)
-- [How to Use App for Admin User](#how-to-use-app-for-admin-user)
-  - [Admin Dashboard Access](#admin-dashboard-access)
-  - [Managing Recordings](#managing-recordings)
-  - [User Management](#user-management)
-- [Installation](#installation)
-  - [Prerequisites](#prerequisites)
-  - [Setup Steps](#setup-steps)
-- [Environment Variables](#environment-variables)
-  - [Required Variables](#required-variables)
-- [Project Structure](#project-structure)
-- [Available Scripts](#available-scripts)
-- [API Routes](#api-routes)
-- [Contributing](#contributing)
-- [License](#license)
+- [YOOM - Video Conferencing Application](#yoom---video-conferencing-application)
+  - [📑 Table of Contents](#-table-of-contents)
+  - [✨ Features](#-features)
+  - [🛠️ Tech Stack](#️-tech-stack)
+    - [Frontend](#frontend)
+    - [Backend \& Services](#backend--services)
+    - [Development Tools](#development-tools)
+  - [🚀 Deployment](#-deployment)
+    - [Live Application](#live-application)
+  - [🔐 Test and Admin Users Credentials](#-test-and-admin-users-credentials)
+    - [Regular User Credentials](#regular-user-credentials)
+    - [Admin User Credentials](#admin-user-credentials)
+  - [👤 How to Use App for Regular User](#-how-to-use-app-for-regular-user)
+    - [Getting Started](#getting-started)
+    - [Joining a Meeting](#joining-a-meeting)
+      - [Starting an Instant Meeting](#starting-an-instant-meeting)
+      - [Scheduling a Future Meeting](#scheduling-a-future-meeting)
+      - [Joining with Meeting ID](#joining-with-meeting-id)
+    - [Managing Your Meetings](#managing-your-meetings)
+      - [Personal Room](#personal-room)
+      - [Upcoming Meetings](#upcoming-meetings)
+      - [Previous Meetings](#previous-meetings)
+      - [Recordings](#recordings)
+    - [During a Meeting](#during-a-meeting)
+      - [Video Controls](#video-controls)
+      - [Advanced Features](#advanced-features)
+      - [Layout Options](#layout-options)
+  - [👨‍💼 How to Use App for Admin User](#-how-to-use-app-for-admin-user)
+  - [📦 Installation](#-installation)
+    - [Prerequisites](#prerequisites)
+    - [Setup Steps](#setup-steps)
+  - [🔑 Environment Variables](#-environment-variables)
+    - [Required Variables](#required-variables)
+      - [Where to Get API Keys](#where-to-get-api-keys)
+  - [📁 Project Structure](#-project-structure)
+  - [📜 Available Scripts](#-available-scripts)
+  - [🔌 API Routes](#-api-routes)
+    - [Server Actions](#server-actions)
+      - [Token Provider](#token-provider)
+      - [Delete Recording](#delete-recording)
+  - [🤝 Contributing](#-contributing)
+    - [Coding Standards](#coding-standards)
+  - [📄 License](#-license)
+  - [🙏 Acknowledgments](#-acknowledgments)
+  - [📞 Support](#-support)
+  - [🔄 Version History](#-version-history)
 
 ---
 
@@ -131,49 +148,7 @@ For testing purposes, you can use the following test user accounts:
 
 ### Admin User Credentials
 
-For admin-level testing and management:
-
-| Email | Password | Role | Permissions |
-|-------|----------|------|-------------|
-| admin@example.com | AdminPass789! | Admin | Full access to all features |
-| moderator@example.com | ModPass456! | Moderator | Recording management, user monitoring |
-
-### How to Set Up Admin Users in Clerk
-
-To grant admin privileges to a user, you need to add custom metadata in the Clerk Dashboard:
-
-1. **Navigate to Clerk Dashboard**
-   - Go to [https://dashboard.clerk.com](https://dashboard.clerk.com)
-   - Select your application
-
-2. **Find the User**
-   - Go to "Users" section
-   - Search for the user you want to make an admin
-
-3. **Add Metadata**
-   - Click on the user's profile
-   - Scroll to "Metadata" section
-   - Click "Edit" on "Public metadata" or "Private metadata"
-   - Add the following JSON:
-     ```json
-     {
-       "role": "admin"
-     }
-     ```
-
-4. **Save Changes**
-   - Click "Save" to apply the metadata
-   - The user will now have admin privileges
-
-#### Metadata Options
-
-- **Public Metadata**: Accessible on both frontend and backend (recommended for role-based access)
-- **Private Metadata**: Only accessible on the backend (use for sensitive admin data)
-- **Unsafe Metadata**: Modifiable by the user (not recommended for roles)
-
-> **Security Tip**: Always validate the user's role on the server-side before granting admin access to sensitive operations.
-
-> **Note**: These credentials are for testing purposes only. In production, use your own secure credentials and never share them publicly.
+> ⚠️ **There is no Admin feature in this app.**
 
 ---
 
@@ -264,74 +239,7 @@ To grant admin privileges to a user, you need to add custom metadata in the Cler
 
 ## 👨‍💼 How to Use App for Admin User
 
-### Admin Dashboard Access
-
-1. **Login as Admin**
-   - Use admin credentials to sign in
-   - Admin users have additional permissions and features
-
-2. **Admin Panel**
-   - Access the admin dashboard from the sidebar
-   - View system-wide statistics:
-     - Total active meetings
-     - Total users
-     - Total recordings
-     - System health status
-
-### Managing Recordings
-
-#### View All Recordings
-- Access recordings from all users (admin privilege)
-- Filter recordings by:
-  - User
-  - Date range
-  - Meeting type
-  - Duration
-
-#### Recording Management
-1. **Delete Recordings**
-   - Navigate to the recordings page
-   - Click the red "Delete" button on any recording
-   - Confirm deletion
-   - Recording is permanently removed from Stream Cloud
-
-2. **Download Recordings**
-   - Click on any recording to download
-   - Recordings are stored in MP4 format
-   - Quality: 720p (default)
-
-3. **Storage Management**
-   - Monitor storage usage
-   - Set retention policies
-   - Automatic cleanup of old recordings (configurable)
-
-### User Management
-
-#### View All Users
-- Access user list from admin panel
-- See user details:
-  - Registration date
-  - Total meetings hosted
-  - Total meeting duration
-  - Last active
-
-#### User Actions
-- **Suspend User**: Temporarily disable user access
-- **Delete User**: Remove user account and associated data
-- **View User Activity**: See detailed meeting history
-- **Reset Password**: Help users recover access
-
-#### Meeting Management
-- **Monitor Active Meetings**: Real-time view of ongoing meetings
-- **End Meetings**: Force-end meetings if needed (emergency situations)
-- **View Meeting Analytics**: Access detailed meeting statistics
-- **Generate Reports**: Export meeting data for analysis
-
-#### Moderation Tools
-- **Participant Management**: Remove disruptive participants
-- **Content Filtering**: Monitor chat for inappropriate content
-- **Recording Access Control**: Manage who can record meetings
-- **Permission Management**: Set role-based permissions
+> ⚠️ **There is no Admin feature in this app.**
 
 ---
 
